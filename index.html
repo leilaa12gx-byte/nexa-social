@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEXA</title>
+<meta name="claude:search" content="نمونه تعاملی NEXA، شبکه اجتماعی فارسی ترکیبی از فید پست و پیام‌رسان. شامل گروه‌ها، کانال‌ها، جستجو، پروفایل، اشتراک آزمایشی و تم تاریک و روشن.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--card:#0d1030;--line:#232757;--tx:#eef0ff;--mut:#9398c4;--ac:#8b5cf6;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{--bg:#f6f6fd;--card:#fff;--line:#dfe0f2;--tx:#11143a;--mut:#626793;--ac:#6d35e0;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font:15px/1.8 Vazirmatn,Tahoma,sans-serif}
+#app{max-width:480px;margin:auto;height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
+header h1{flex:1;font-size:19px}
+main{flex:1;overflow-y:auto;min-height:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--ac)}
+input,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.btn{background:var(--ac);color:#fff;border-radius:99px;padding:6px 18px;font-weight:500}
+.ghost{border:1px solid var(--line);border-radius:99px;padding:4px 14px}
+.on{color:var(--ac);font-weight:800}
+.row{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:flex-start;width:100%;text-align:right}
+.grow{flex:1;min-width:0}
+.mut{color:var(--mut);font-size:13px}
+.av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,#8b5cf6,#1e2a78)}
+.acts{display:flex;justify-content:space-between;margin-top:6px;color:var(--mut)}
+.pad{padding:16px;display:grid;gap:12px}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:9px}
+.tabs .on{border-bottom:3px solid var(--ac)}
+nav{display:flex;background:var(--card);border-top:1px solid var(--line)}
+nav button{flex:1;padding:8px 0;font-size:11px;color:var(--mut)}
+nav b{display:block;font-size:20px;line-height:1.3}
+nav .on{color:var(--ac)}
+.logo{font-size:52px;font-weight:800;letter-spacing:6px;text-align:center;direction:ltr;color:var(--ac);padding-top:48px}
+.msg{max-width:78%;padding:8px 14px;border-radius:18px 18px 18px 4px;background:var(--card);border:1px solid var(--line);justify-self:end;overflow-wrap:anywhere}
+.me{justify-self:start;background:var(--ac);color:#fff;border-radius:18px 18px 4px 18px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.plan.vip{border:2px solid var(--ac)}
+#toast{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;padding:6px 18px;border-radius:99px;display:none;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),fa=n=>Number(n).toLocaleString('fa-IR'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={page:'auth',tab:0,reg:false,chat:0,q:'',plan:'رایگان',name:'کاربر آزمایشی',set:{'اعلان‌ها':true,'حساب خصوصی':false,'نمایش وضعیت آنلاین':true}};
+const posts=[
+{n:'سارا احمدی',t:'امروز اولین نسخه طراحی محصولمان را منتشر کردیم. نظرتان چیست؟ 🚀',l:128,r:14,c:9},
+{n:'علی رضایی',t:'سادگی سخت‌ترین بخش طراحی است.',l:342,r:51,c:23},
+{n:'مینا کریمی',t:'کسی برای دورهمی برنامه‌نویسان این هفته می‌آید؟ ☕',l:57,r:3,c:18}];
+const chats=[{n:'سارا احمدی',m:[[0,'سلام! فایل‌ها را دیدی؟']]},{n:'علی رضایی',m:[[1,'فردا جلسه داریم؟'],[0,'بله، ساعت ده.']]},{n:'مینا کریمی',m:[[0,'ممنون از کمکت 🙏']]}];
+const groups=[[{n:'طراحان ایران',c:2450},{n:'برنامه‌نویسان',c:8120},{n:'کتاب‌خوان‌ها',c:960}],[{n:'اخبار فناوری',c:35200},{n:'آموزش هوش مصنوعی',c:12800},{n:'عکاسی روزانه',c:4300}]];
+const users=['سارا احمدی','علی رضایی','مینا کریمی','رضا محمدی','نگار حسینی'].map(n=>({n}));
+const av=n=>`<span class="av">${esc(n[0]||'ن')}</span>`;
+const tabs=a=>`<div class="tabs">${a.map((x,i)=>`<button class="${S.tab==i?'on':''}" data-a="tab" data-i="${i}">${x}</button>`).join('')}</div>`;
+const post=(p,i)=>`<article class="row">${av(p.n)}<div class="grow"><b>${esc(p.n)}</b><p>${esc(p.t)}</p><div class="acts">
+<button data-a="like" data-i="${i}" class="${p.liked?'on':''}" aria-label="پسندیدن">♥ ${fa(p.l)}</button>
+<button data-a="rep" data-i="${i}" class="${p.rep?'on':''}" aria-label="بازنشر">⇄ ${fa(p.r)}</button>
+<button data-a="com" data-i="${i}" aria-label="پاسخ">💬 ${fa(p.c)}</button>
+<button data-a="save" data-i="${i}" class="${p.saved?'on':''}">${p.saved?'ذخیره شد':'ذخیره'}</button></div>
+${p.open?`<input data-reply="${i}" placeholder="پاسخ بنویسید و Enter بزنید">`:''}${(p.re||[]).map(x=>`<p class="mut">↳ ${esc(x)}</p>`).join('')}</div></article>`;
+function userList(){const l=users.filter(u=>u.n.includes(S.q.trim()));return l.map(u=>`<div class="row">${av(u.n)}<b class="grow">${u.n}</b><button class="${u.f?'ghost':'btn'}" data-a="follow" data-n="${u.n}">${u.f?'دنبال می‌کنید':'دنبال کردن'}</button></div>`).join('')||'<p class="pad mut">کاربری پیدا نشد. نام دیگری را امتحان کنید.</p>'}
+const V={
+home:()=>['NEXA',tabs(['برای شما','دنبال‌شده‌ها'])+`<div class="pad"><textarea id="new" rows="2" placeholder="چه خبر؟"></textarea><button class="btn" data-a="post">انتشار پست</button></div>`+posts.map((p,i)=>S.tab&&!p.mine&&!users.find(u=>u.n==p.n)?.f?'':post(p,i)).join('')+(S.tab&&!users.some(u=>u.f)?'<p class="pad mut">از بخش جستجو افراد را دنبال کنید.</p>':'')],
+search:()=>['جستجوی کاربران',`<div class="pad"><input id="q" placeholder="نام کاربر" value="${esc(S.q)}"></div><div id="res">${userList()}</div>`],
+groups:()=>['گروه‌ها و کانال‌ها',tabs(['گروه‌ها','کانال‌ها'])+groups[S.tab].map((g,i)=>`<div class="row">${av(g.n)}<div class="grow"><b>${g.n}</b><div class="mut">${fa(g.c+(g.j?1:0))} عضو</div></div><button class="${g.j?'ghost':'btn'}" data-a="join" data-i="${i}">${g.j?'خروج':'عضویت'}</button></div>`).join('')],
+messages:()=>['پیام‌ها',chats.map((c,i)=>`<button class="row" data-a="open" data-i="${i}">${av(c.n)}<span class="grow"><b>${c.n}</b><br><span class="mut">${esc(c.m.at(-1)[1])}</span></span></button>`).join('')],
+chat:()=>[chats[S.chat].n,`<div class="pad">${chats[S.chat].m.map(m=>`<div class="msg ${m[0]?'me':''}">${esc(m[1])}</div>`).join('')}</div>`],
+profile:()=>['پروفایل',`<div class="pad">${av(S.name)}<div><h2>${esc(S.name)}</h2><div class="mut">طراح و علاقه‌مند به فناوری. اشتراک: ${S.plan}</div><div>${fa(users.filter(u=>u.f).length)} دنبال‌شونده، ${fa(214)} دنبال‌کننده</div></div><button class="btn" data-a="go" data-p="premium">خرید Premium یا VIP</button></div>`+tabs(['پست‌ها','ذخیره‌ها'])+(posts.map((p,i)=>(S.tab?p.saved:p.mine)?post(p,i):'').join('')||'<p class="pad mut">هنوز چیزی اینجا نیست.</p>')],
+premium:()=>['اشتراک',`<div class="pad"><p class="mut">نسخه آزمایشی است و هیچ پولی دریافت نمی‌شود.</p>${[['Premium','۹۹٬۰۰۰',['نشان تأیید','پست‌های طولانی‌تر','بدون تبلیغ']],['VIP','۱۹۹٬۰۰۰',['همه امکانات Premium','کانال‌های اختصاصی','پشتیبانی ویژه']]].map(p=>`<section class="plan ${p[0]=='VIP'?'vip':''}"><h2>${p[0]}</h2><b>${p[1]} تومان در ماه</b>${p[2].map(x=>`<div>✓ ${x}</div>`).join('')}<button class="btn" data-a="buy" data-p="${p[0]}">${S.plan==p[0]?'فعال است':'فعال‌سازی آزمایشی'}</button></section>`).join('')}</div>`],
+settings:()=>['تنظیمات',`<button class="row" data-a="theme">تغییر تم تاریک / روشن</button>`+Object.entries(S.set).map(([k,v])=>`<button class="row" data-a="set" data-k="${k}" role="switch" aria-checked="${v}"><span class="grow">${k}</span><span class="${v?'on':'mut'}">${v?'روشن':'خاموش'}</span></button>`).join('')+`<button class="row" data-a="go" data-p="auth">خروج از حساب</button>`]};
+function render(keep){
+const y=keep?$('main')?.scrollTop:0;
+if(S.page=='auth'){$('#app').innerHTML=`<main><div class="logo">NEXA</div><p class="pad mut" style="text-align:center">گفتگو کنید، منتشر کنید، وصل بمانید</p><div class="pad">${S.reg?'<input id="nm" placeholder="نام نمایشی">':''}<input placeholder="نام کاربری آزمایشی" autocomplete="off"><button class="btn" data-a="enter">${S.reg?'ساخت حساب':'ورود'}</button><button data-a="reg">${S.reg?'حساب دارید؟ وارد شوید':'حساب ندارید؟ ثبت‌نام کنید'}</button><p class="mut" style="text-align:center">نمونه نمایشی: رمز یا اطلاعات واقعی وارد نکنید.</p><button class="ghost" data-a="theme">تغییر تم</button></div></main>`;return}
+const [title,body]=V[S.page](),sub=['chat','premium','settings'].includes(S.page);
+$('#app').innerHTML=`<header>${sub?'<button data-a="back" aria-label="بازگشت">➜</button>':''}<h1>${title}</h1><button data-a="theme" aria-label="تغییر تم">◐</button><button data-a="go" data-p="settings" aria-label="تنظیمات">⚙</button></header><main>${body}</main>`+
+(S.page=='chat'?`<div style="display:flex;gap:8px;padding:8px"><input id="txt" placeholder="پیام"><button class="btn" data-a="send">ارسال</button></div>`:'')+
+`<nav>${[['home','⌂','خانه'],['search','⌕','جستجو'],['groups','👥','گروه‌ها'],['messages','✉','پیام‌ها'],['profile','☺','پروفایل']].map(([p,i,t])=>`<button class="${S.page==p?'on':''}" data-a="go" data-p="${p}"><b>${i}</b>${t}</button>`).join('')}</nav>`;
+$('main').scrollTop=S.page=='chat'?1e6:y}
+function go(p){if(!['chat','premium','settings'].includes(p))S.back=p;S.page=p;S.tab=0;render()}
+let tm;function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tm);tm=setTimeout(()=>e.style.display='none',1800)}
+function send(){const v=$('#txt').value.trim();if(!v)return;const id=S.chat;chats[id].m.push([1,v]);render();setTimeout(()=>{chats[id].m.push([0,'پیامت رسید 👍 (پاسخ آزمایشی)']);if(S.page=='chat'&&S.chat==id){const d=$('#txt').value;render();$('#txt').value=d}},900)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const {a,i,p,n,k}=b.dataset,x=posts[i];
+if(a=='go')return go(p);
+if(a=='back')return go(S.back||'home');
+if(a=='send')return send();
+if(a=='theme'){const r=document.documentElement;r.dataset.theme=r.dataset.theme=='light'?'dark':'light';try{localStorage.nexaTheme=r.dataset.theme}catch(_){}return}
+if(a=='reg')S.reg=!S.reg;
+if(a=='enter'){const v=$('#nm')?.value.trim();if(v)S.name=v;return go('home')}
+if(a=='tab')S.tab=+i;
+if(a=='like'){x.liked=!x.liked;x.l+=x.liked?1:-1}
+if(a=='rep'){x.rep=!x.rep;x.r+=x.rep?1:-1}
+if(a=='com')x.open=!x.open;
+if(a=='save')x.saved=!x.saved;
+if(a=='post'){const v=$('#new').value.trim();if(!v)return toast('اول متن پست را بنویسید');posts.unshift({n:S.name,t:v,l:0,r:0,c:0,mine:true});toast('پست منتشر شد')}
+if(a=='follow'){const u=users.find(u=>u.n==n);u.f=!u.f}
+if(a=='join'){const g=groups[S.tab][i];g.j=!g.j}
+if(a=='open'){S.chat=+i;return go('chat')}
+if(a=='buy'){S.plan=p;toast(p+' آزمایشی فعال شد')}
+if(a=='set')S.set[k]=!S.set[k];
+render(true)});
+document.addEventListener('input',e=>{if(e.target.id=='q'){S.q=e.target.value;$('#res').innerHTML=userList()}});
+document.addEventListener('keydown',e=>{if(e.key!='Enter'||e.isComposing)return;const t=e.target;if(t.id=='txt')send();if(t.dataset.reply&&t.value.trim()){const p=posts[t.dataset.reply];(p.re=p.re||[]).push(t.value.trim());p.c++;render(true)}});
+try{if(localStorage.nexaTheme)document.documentElement.dataset.theme=localStorage.nexaTheme}catch(_){}
+render();
+</script>
+</body>
+</html>
